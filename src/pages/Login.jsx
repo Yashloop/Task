@@ -2,7 +2,7 @@
  * =============================================================================
  * LOGIN.JSX - User Login Page
  * =============================================================================
- * 
+ *
  * This component provides the login interface for users.
  * Features:
  * - Username and password input fields
@@ -10,11 +10,11 @@
  * - Error handling with user-friendly messages
  * - Loading state during authentication
  * - Link to registration page
- * 
+ *
  * On successful login:
  * - JWT token is stored in localStorage
  * - User is redirected to dashboard
- * 
+ *
  * Connected to:
  * - AuthContext for authentication
  * - authService for API calls
@@ -24,25 +24,18 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import toast from "react-hot-toast";
-import { 
-  ClipboardList, 
-  Eye, 
-  EyeOff, 
-  LogIn, 
-  User, 
-  Lock 
-} from "lucide-react";
+import { ClipboardList, Eye, EyeOff, LogIn, User, Lock } from "lucide-react";
 
 /**
  * Login Component
  * Renders the login form and handles authentication
- * 
+ *
  * @returns {JSX.Element} Login page
  */
 const Login = () => {
   // Navigation hook for redirects
   const navigate = useNavigate();
-  
+
   // Get login function from auth context
   const { login } = useAuth();
 
@@ -60,7 +53,7 @@ const Login = () => {
   /**
    * Handle input field changes
    * Updates form state and clears field-specific errors
-   * 
+   *
    * @param {React.ChangeEvent<HTMLInputElement>} e - Input change event
    */
   const handleChange = (e) => {
@@ -81,32 +74,32 @@ const Login = () => {
   /**
    * Validate form fields
    * Checks for required fields and returns validation errors
-   * 
+   *
    * @returns {Object} Validation errors object
    */
   const validateForm = () => {
     const newErrors = {};
-    
+
     if (!formData.username.trim()) {
       newErrors.username = "Username is required";
     }
-    
+
     if (!formData.password) {
       newErrors.password = "Password is required";
     }
-    
+
     return newErrors;
   };
 
   /**
    * Handle form submission
    * Validates form, calls login API, handles response
-   * 
+   *
    * @param {React.FormEvent} e - Form submit event
    */
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     // Validate form
     const validationErrors = validateForm();
     if (Object.keys(validationErrors).length > 0) {
@@ -120,10 +113,10 @@ const Login = () => {
     try {
       // Call login API through AuthContext
       await login(formData.username, formData.password);
-      
+
       // Show success message
       toast.success("Login successful! Welcome back.");
-      
+
       // Redirect to dashboard
       navigate("/dashboard");
     } catch (error) {
@@ -169,8 +162,8 @@ const Login = () => {
 
             {/* Username Field */}
             <div>
-              <label 
-                htmlFor="username" 
+              <label
+                htmlFor="username"
                 className="block text-sm font-medium text-gray-700 mb-1"
               >
                 Username
@@ -199,8 +192,8 @@ const Login = () => {
 
             {/* Password Field */}
             <div>
-              <label 
-                htmlFor="password" 
+              <label
+                htmlFor="password"
                 className="block text-sm font-medium text-gray-700 mb-1"
               >
                 Password
@@ -278,16 +271,6 @@ const Login = () => {
         {/* ===================================================================
             DEMO CREDENTIALS INFO
             =================================================================== */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <p className="text-sm text-blue-800 font-medium mb-2">
-            ℹ️ Backend Connection Required
-          </p>
-          <p className="text-xs text-blue-600">
-            This frontend connects to a Spring Boot backend on{" "}
-            <code className="bg-blue-100 px-1 rounded">http://localhost:8080</code>.
-            Make sure your backend server is running.
-          </p>
-        </div>
       </div>
     </div>
   );

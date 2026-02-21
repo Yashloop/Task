@@ -3,6 +3,7 @@
 ## Project Setup Instructions
 
 ### Prerequisites
+
 - Java 21
 - MySQL 8.0+
 - Maven 3.9+
@@ -11,6 +12,7 @@
 ### Database Setup
 
 1. Create MySQL database:
+
 ```sql
 CREATE DATABASE taskmanager;
 CREATE USER 'taskuser'@'localhost' IDENTIFIED BY 'taskpassword';
@@ -21,6 +23,7 @@ FLUSH PRIVILEGES;
 2. Or use the provided SQL file: `database/schema.sql`
 
 ### Project Structure
+
 ```
 backend/
 ├── src/main/java/com/taskmanager/
@@ -69,10 +72,12 @@ backend/
 ### API Endpoints
 
 #### Authentication
+
 - POST `/api/auth/register` - Register new user
 - POST `/api/auth/login` - Login and get JWT token
 
 #### Tasks (Protected - Require JWT)
+
 - GET `/api/tasks` - Get all tasks (paginated)
 - GET `/api/tasks/{id}` - Get task by ID
 - POST `/api/tasks` - Create new task
@@ -81,9 +86,12 @@ backend/
 - DELETE `/api/tasks/{id}` - Delete task
 
 ### Query Parameters for GET /api/tasks
+
 - `page` - Page number (0-indexed)
 - `size` - Items per page
 - `status` - Filter by status (TODO, IN_PROGRESS, DONE)
 - `search` - Search by title
 - `sortBy` - Sort field
 - `sortDir` - Sort direction (asc/desc)
+
+## Testing
