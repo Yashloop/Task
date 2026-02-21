@@ -1,0 +1,23 @@
+# ===== Java / Spring Boot =====
+backend/target/
+*.class
+*.log
+
+# ===== Node / React =====
+node_modules/
+dist/
+.vite/
+
+# ===== IDE =====
+.idea/
+.vscode/
+.settings/
+.project
+*.iml
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Env =====
+.env
